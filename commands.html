@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentureVision AI - Setup Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 27, 45, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.4);
+            --secondary: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 25%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 3rem 1rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1.6;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+            animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        h1 {
+            color: transparent;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .command-block {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--card-border);
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .command-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .command-block:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .command-block:hover::before {
+            transform: translateX(100%);
+        }
+
+        .command-block h3 {
+            margin-top: 0;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transform: rotate(-5deg);
+        }
+
+        .code-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #060913;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            color: #a7f3d0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .note {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 1.25rem;
+            padding-left: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .note::before {
+            content: 'ℹ';
+            color: var(--primary);
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .note strong {
+            color: #e2e8f0;
+        }
+        
+        .badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🚀 VentureVision AI</h1>
+        <p class="subtitle">Quick setup and run commands for your local Windows environment</p>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">1</span> Navigate to Project Directory</h3>
+        <div class="code-container">
+            <pre id="cmd1">cd "c:\Users\prasa\Desktop\DL PROJECT\venturevision-ai"</pre>
+            <button class="copy-btn" onclick="copyCode('cmd1', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">2</span> Create & Activate Virtual Environment</h3>
+        <div class="code-container">
+            <pre id="cmd2">python -m venv venv
+venv\Scripts\activate</pre>
+            <button class="copy-btn" onclick="copyCode('cmd2', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Run this in your command prompt or PowerShell. You should see <strong>(venv)</strong> appear before your prompt indicating it's active.</div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">3</span> Install Dependencies</h3>
+        <div class="code-container">
+            <pre id="cmd3">pip install -r requirements.txt</pre>
+            <button class="copy-btn" onclick="copyCode('cmd3', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Make sure the virtual environment is activated before running this command.</div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">4</span> Configure Environment Variables <span class="badge">Optional</span></h3>
+        <div class="code-container">
+            <pre id="cmd4">echo "GEMINI_API_KEY=your_key_here" | Out-File -FilePath .env -Encoding utf8</pre>
+            <button class="copy-btn" onclick="copyCode('cmd4', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Add your Gemini API key to enable AI-powered strategic insights. The app works without it using rule-based fallbacks.</div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">5</span> Train the Model <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Optimized</span></h3>
+        <div class="code-container">
+            <pre id="cmd5">python model/train.py</pre>
+            <button class="copy-btn" onclick="copyCode('cmd5', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Generates synthetic data and trains the hybrid neural network. <strong>Now optimized for ~10x faster execution on CPU!</strong></div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">6</span> Evaluate the Model <span class="badge">Optional</span></h3>
+        <div class="code-container">
+            <pre id="cmd6">python model/evaluate.py</pre>
+            <button class="copy-btn" onclick="copyCode('cmd6', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Generates evaluation metrics and performance visualizations.</div>
+    </div>
+
+    <div class="command-block">
+        <h3><span class="step-number">7</span> Launch Streamlit App</h3>
+        <div class="code-container">
+            <pre id="cmd7">streamlit run app.py</pre>
+            <button class="copy-btn" onclick="copyCode('cmd7', this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+            </button>
+        </div>
+        <div class="note">Starts the local web server and opens the VentureVision UI in your default browser.</div>
+    </div>
+</div>
+
+<script>
+    function copyCode(elementId, button) {
+        const textToCopy = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
+            button.style.background = 'var(--success)';
+            button.style.color = '#fff';
+            button.style.borderColor = 'var(--success)';
+            button.style.transform = 'scale(1.05)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.style.background = '';
+                button.style.color = '';
+                button.style.borderColor = '';
+                button.style.transform = '';
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            button.innerHTML = 'Error';
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
